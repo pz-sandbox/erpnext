@@ -31,7 +31,7 @@
 
 		<input type="hidden" name="web_form" value="tasks">
 		<input type="hidden" name="doctype" value="Task">
-		<input type="hidden" name="name" value="TASK00056">
+		<input type="hidden" name="name" value="{{ doc.name }}">
 
 		<div class="row">
 			<div class="col-sm-12" style="max-width: 500px;">
@@ -115,11 +115,11 @@
 						})
 						$("#submit-comment").click(function() {
 							var args = {
-								comment_by_fullname: "test",
-								comment_by: "admin@localhost.com",
+								comment_by_fullname: frappe.session.user_fullname,
+								comment_by: frappe.session.user,
 								comment: $("[name='comment']").val(),
 								reference_doctype: "Task",
-								reference_name: "TASK00069",
+								reference_name: "{{ doc.name }}",
 								comment_type: "Comment",
 								route: "tasks",
 							}
