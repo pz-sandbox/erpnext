@@ -134,7 +134,7 @@ class FIFOValuation(BinWiseValuation):
 				if index is None:  # nosemgrep
 					index = 0
 			else:
-				index = -1
+				index = 0
 
 			# select first bin or the bin with same rate
 			fifo_bin = self.queue[index]
